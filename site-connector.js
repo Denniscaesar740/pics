@@ -196,10 +196,15 @@
 
     if (item.media_type === 'video') {
       const video = document.createElement('video');
-      video.src = item.public_url;
+      video.src = `${item.public_url}#t=0.5`;
       video.muted = true;
-      video.preload = 'metadata';
+      video.preload = 'auto';
       video.playsInline = true;
+      video.addEventListener('loadedmetadata', () => {
+        if (video.duration > 0 && video.currentTime === 0) {
+          video.currentTime = Math.min(0.5, video.duration * 0.25);
+        }
+      });
       link.appendChild(video);
 
       const badge = document.createElement('span');

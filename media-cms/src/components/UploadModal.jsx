@@ -190,7 +190,7 @@ export default function UploadModal({ supabase, user, existingAlbums, onClose, o
                     {item.mediaType === 'image' ? (
                       <img src={item.previewUrl} alt={item.title} />
                     ) : (
-                      <video src={item.previewUrl} muted />
+                      <video src={`${item.previewUrl}#t=0.5`} muted playsInline preload="auto" />
                     )}
                     <span className="queue-type-badge">
                       {item.mediaType === 'image' ? <ImageIcon size={12} /> : <Video size={12} />}

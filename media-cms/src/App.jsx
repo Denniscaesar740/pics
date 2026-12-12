@@ -340,7 +340,18 @@ export default function App() {
                     <img src={item.public_url} alt={item.title} loading="lazy" />
                   ) : (
                     <>
-                      <video src={item.public_url} muted preload="metadata" />
+                      <video
+                        src={`${item.public_url}#t=0.5`}
+                        muted
+                        playsInline
+                        preload="auto"
+                        onLoadedMetadata={(e) => {
+                          const v = e.currentTarget;
+                          if (v.duration > 0 && v.currentTime === 0) {
+                            v.currentTime = Math.min(0.5, v.duration * 0.25);
+                          }
+                        }}
+                      />
                       <span className="video-badge">
                         <Play size={14} fill="currentColor" /> Video
                       </span>
