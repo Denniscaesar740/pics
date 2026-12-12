@@ -1,0 +1,5 @@
+node_modules/
+media-cms/node_modules/
+media-cms/dist/
+media-cms/.env
+.DS_Store
